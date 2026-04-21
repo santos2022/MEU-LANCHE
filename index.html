@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio Online</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  margin: 0;
+  text-align: center;
+}
+
+header {
+  background: #ff6600;
+  color: white;
+  padding: 15px;
+}
+
+.section {
+  margin: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+}
+
+.add { background: green; color: white; }
+.remove { background: red; color: white; }
+
+.qtd {
+  font-size: 18px;
+  margin: 0 10px;
+}
+
+.finalizar {
+  background: #25D366;
+  color: white;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 10px;
+  width: 80%;
+}
+
+select {
+  padding: 10px;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍔 Meu Lanche</h1>
+  <p>Aberto das 18h às 23h</p>
+</header>
+
+<div class="section">
+<h2>⚡ Mais Pedidos</h2>
+
+<div class="card">
+  <h3>X-Tudo</h3>
+  <p>R$ 20</p>
+  <button class="remove" onclick="menos('X-Tudo')">➖</button>
+  <span id="X-Tudo" class="qtd">0</span>
+  <button class="add" onclick="mais('X-Tudo')">➕</button>
+</div>
+</div>
+
+<div class="section">
+<h2>🍔 Sanduíches</h2>
+
+<div class="card">
+  <h3>X-Burger</h3>
+  <p>R$ 15</p>
+  <button class="remove" onclick="menos('X-Burger')">➖</button>
+  <span id="X-Burger" class="qtd">0</span>
+  <button class="add" onclick="mais('X-Burger')">➕</button>
+</div>
+</div>
+
+<div class="section">
+<h2>🍟 Acompanhamentos</h2>
+
+<div class="card">
+  <h3>Batata Frita</h3>
+  <p>R$ 12</p>
+  <button class="remove" onclick="menos('Batata')">➖</button>
+  <span id="Batata" class="qtd">0</span>
+  <button class="add" onclick="mais('Batata')">➕</button>
+</div>
+</div>
+
+<div class="section">
+<h2>🥤 Bebidas</h2>
+
+<div class="card">
+  <h3>Refrigerante</h3>
+  <p>R$ 6</p>
+  <button class="remove" onclick="menos('Refri')">➖</button>
+  <span id="Refri" class="qtd">0</span>
+  <button class="add" onclick="mais('Refri')">➕</button>
+</div>
+</div>
+
+<h2>🛒 Total: R$ <span id="total">0</span></h2>
+
+<select id="pagamento">
+  <option>PIX</option>
+  <option>Cartão</option>
+  <option>Dinheiro</option>
+</select>
+
+<br><br>
+
+<button class="finalizar" onclick="enviar()">📲 Fazer Pedido</button>
+
+<script>
+let itens = {
+  "X-Tudo": {qtd:0, preco:20},
+  "X-Burger": {qtd:0, preco:15},
+  "Batata": {qtd:0, preco:12},
+  "Refri": {qtd:0, preco:6}
+};
+
+function atualizar(){
+  let total = 0;
+
+  for(let item in itens){
+    document.getElementById(item).innerText = itens[item].qtd;
+    total += itens[item].qtd * itens[item].preco;
+  }
+
+  document.getElementById("total").innerText = total;
+}
+
+function mais(nome){
+  itens[nome].qtd++;
+  atualizar();
+}
+
+function menos(nome){
+  if(itens[nome].qtd > 0){
+    itens[nome].qtd--;
+  }
+  atualizar();
+}
+
+function enviar(){
+  let mensagem = "🍔 Pedido:%0A";
+  let total = 0;
+
+  for(let item in itens){
+    if(itens[item].qtd > 0){
+      mensagem += item + " x" + itens[item].qtd + "%0A";
+      total += itens[item].qtd * itens[item].preco;
+    }
+  }
+
+  let pagamento = document.getElementById("pagamento").value;
+
+  mensagem += "%0ATotal: R$ " + total;
+  mensagem += "%0APagamento: " + pagamento;
+
+  let telefone = "5599999999999"; // COLOQUE SEU NÚMERO
+
+  window.open("https://wa.me/" + telefone + "?text=" + mensagem);
+}
+</script>
+
+</body>
+</html>
